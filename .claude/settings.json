@@ -7,6 +7,7 @@
     "linear-server"
   ],
   "enabledPlugins": {
+    "chrome-devtools-mcp@chrome-devtools-plugins": true,
     "coderabbit@claude-plugins-official": true,
     "codex@openai-codex": true,
     "context7@claude-plugins-official": true,
@@ -16,6 +17,12 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
   "extraKnownMarketplaces": {
+    "chrome-devtools-plugins": {
+      "source": {
+        "repo": "ChromeDevTools/chrome-devtools-mcp",
+        "source": "github"
+      }
+    },
     "openai-codex": {
       "source": {
         "repo": "openai/codex-plugin-cc",
@@ -57,6 +64,12 @@
       "WebFetch(domain:docs.claude.com)",
       "WebFetch(domain:www.anthropic.com)",
       "WebSearch",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools__click",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools__fill_form",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools__navigate_page",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools__new_page",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_screenshot",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_snapshot",
       "mcp__plugin_context7_context7__query-docs",
       "mcp__plugin_context7_context7__resolve-library-id",
       "mcp__linear-server__get_issue",
