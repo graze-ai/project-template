@@ -32,3 +32,12 @@ Automated code review with security analysis, style checks, and fix suggestions.
   /coderabbit:review uncommitted        # Only uncommitted changes
   /coderabbit:review --base main        # Compare against main branch
   ```
+
+## slack - Team Communication
+
+Read channels, search messages, and send messages in Slack.
+
+- **Plugin**: `slack@claude-plugins-official`
+- **Docs**: [claude.com/plugins/slack](https://claude.com/plugins/slack)
+- **Requires**: Claude installed in the Slack workspace
+- **Usage**: "search Slack for deployment issues" or "send a message to #engineering"
