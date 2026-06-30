@@ -17,3 +17,18 @@ Linear integration for reading and managing issues, projects, and cycles.
 - **MCP Server**: `linear-server` (configured in `.mcp.json`)
 - **Docs**: [linear.app](https://linear.app/docs)
 - **Usage**: *look up `TaskID`* or *list open issues in `Project Name`*
+
+## coderabbit - AI Code Review
+
+Automated code review with security analysis, style checks, and fix suggestions.
+
+- **Plugin**: `coderabbit@claude-plugins-official`
+- **Docs**: [coderabbit.ai](https://docs.coderabbit.ai/)
+- **Key Commands**
+
+  ```
+  /coderabbit:review                    # Review all changes
+  /coderabbit:review committed          # Only committed changes
+  /coderabbit:review uncommitted        # Only uncommitted changes
+  /coderabbit:review --base main        # Compare against main branch
+  ```
