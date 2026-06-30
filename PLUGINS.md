@@ -71,3 +71,11 @@ Ruff and UV integration for linting, formatting, and package management.
   /astral:ruff                          # Linting and formatting guidance
   /astral:uv                            # Package management guidance
   ```
+
+## pyright-lsp - Python Language Server
+
+Real-time type error detection via pyright's language server. Note: this uses standard `pyright-langserver`, not the `basedpyright` used for CI/pre-commit.
+
+- **Plugin**: `pyright-lsp@claude-plugins-official`
+- **Requires**: `pyright-langserver` on `$PATH` (e.g. `brew install pyright`)
+- **Usage**: Runs automatically in the background. Type errors surface in Claude's context as it edits.
