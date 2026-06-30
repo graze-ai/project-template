@@ -1,0 +1,10 @@
+approval_policy = "on-request"
+
+[features]
+codex_hooks = true
+
+[mcp_servers.linear-server]
+url = "https://mcp.linear.app/mcp"
+
+[shell_environment_policy]
+inherit = "core"
