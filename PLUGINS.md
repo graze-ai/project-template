@@ -41,3 +41,20 @@ Read channels, search messages, and send messages in Slack.
 - **Docs**: [claude.com/plugins/slack](https://claude.com/plugins/slack)
 - **Requires**: Claude installed in the Slack workspace
 - **Usage**: "search Slack for deployment issues" or "send a message to #engineering"
+
+## codex - Delegate to OpenAI Codex
+
+Delegate tasks, code reviews, and bug investigations to Codex from within Claude Code.
+
+- **Plugin**: `codex@openai-codex`
+- **Marketplace**: `openai/codex-plugin-cc` (GitHub)
+- **Requires**: Codex CLI (`npm i -g @openai/codex` or `brew install codex`)
+- **Key Commands**
+
+  ```
+  /codex:review                         # Code review via Codex
+  /codex:adversarial-review             # Challenge-focused review
+  /codex:rescue                         # Hand off task to Codex
+  /codex:status                         # Check background job status
+  /codex:setup                          # Verify Codex readiness
+  ```
