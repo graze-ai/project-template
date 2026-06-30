@@ -3,6 +3,9 @@
     "commit": "Co-Authored-By: Claude <noreply@anthropic.com>",
     "pr": ""
   },
+  "enabledMcpjsonServers": [
+    "linear-server"
+  ],
   "enabledPlugins": {
     "context7@claude-plugins-official": true
   },
@@ -26,7 +29,10 @@
       "WebFetch(domain:www.anthropic.com)",
       "WebSearch",
       "mcp__plugin_context7_context7__query-docs",
-      "mcp__plugin_context7_context7__resolve-library-id"
+      "mcp__plugin_context7_context7__resolve-library-id",
+      "mcp__linear-server__get_issue",
+      "mcp__linear-server__get_project",
+      "mcp__linear-server__list_issues"
     ],
     "ask": [
       "Bash(rm *)",

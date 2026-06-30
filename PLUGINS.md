@@ -9,3 +9,11 @@ Provides up-to-date, version-specific library documentation. Activates automatic
 - **Plugin**: `context7@claude-plugins-official`
 - **Docs**: [context7.io](https://context7.io/docs)
 - **Usage**: Activates automatically. Can also prompt: "use context7 to look up Django QuerySet API"
+
+## linear - Issue Tracking
+
+Linear integration for reading and managing issues, projects, and cycles.
+
+- **MCP Server**: `linear-server` (configured in `.mcp.json`)
+- **Docs**: [linear.app](https://linear.app/docs)
+- **Usage**: *look up `TaskID`* or *list open issues in `Project Name`*
