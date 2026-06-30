@@ -7,6 +7,7 @@
     "linear-server"
   ],
   "enabledPlugins": {
+    "astral@astral-sh": true,
     "chrome-devtools-mcp@chrome-devtools-plugins": true,
     "coderabbit@claude-plugins-official": true,
     "codex@openai-codex": true,
@@ -18,6 +19,12 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
   "extraKnownMarketplaces": {
+    "astral-sh": {
+      "source": {
+        "repo": "astral-sh/claude-code-plugins",
+        "source": "github"
+      }
+    },
     "chrome-devtools-plugins": {
       "source": {
         "repo": "ChromeDevTools/chrome-devtools-mcp",
@@ -40,6 +47,10 @@
           {
             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-no-verify.sh",
             "timeout": 10,
+            "type": "command"
+          },
+          {
+            "command": "${CLAUDE_PROJECT_DIR}/.agents/hooks/enforce_uv.py",
             "type": "command"
           }
         ],
@@ -73,8 +84,15 @@
       "Bash(mkdir:*)",
       "Bash(pbcopy:*)",
       "Bash(touch:*)",
+      "Bash(uv pip show:*)",
+      "Bash(uv run basedpyright:*)",
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff check:*)",
+      "Bash(uv run ruff format:*)",
+      "Bash(uv sync:*)",
       "Bash(wc:*)",
       "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:pypi.org)",
       "WebFetch(domain:www.anthropic.com)",
       "WebSearch",
       "mcp__plugin_chrome-devtools-mcp_chrome-devtools__click",
@@ -83,11 +101,11 @@
       "mcp__plugin_chrome-devtools-mcp_chrome-devtools__new_page",
       "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_screenshot",
       "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_snapshot",
-      "mcp__plugin_context7_context7__query-docs",
-      "mcp__plugin_context7_context7__resolve-library-id",
       "mcp__linear-server__get_issue",
       "mcp__linear-server__get_project",
       "mcp__linear-server__list_issues",
+      "mcp__plugin_context7_context7__query-docs",
+      "mcp__plugin_context7_context7__resolve-library-id",
       "mcp__plugin_slack_slack__slack_read_channel",
       "mcp__plugin_slack_slack__slack_search_channels",
       "mcp__plugin_slack_slack__slack_search_public",

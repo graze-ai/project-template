@@ -58,3 +58,16 @@ Delegate tasks, code reviews, and bug investigations to Codex from within Claude
   /codex:status                         # Check background job status
   /codex:setup                          # Verify Codex readiness
   ```
+
+## astral - Ruff & UV Tools
+
+Ruff and UV integration for linting, formatting, and package management.
+
+- **Plugin**: `astral@astral-sh`
+- **Marketplace**: `astral-sh/claude-code-plugins` (GitHub)
+- **Key Commands**
+
+  ```
+  /astral:ruff                          # Linting and formatting guidance
+  /astral:uv                            # Package management guidance
+  ```
