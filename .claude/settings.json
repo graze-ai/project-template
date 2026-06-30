@@ -12,6 +12,7 @@
     "codex@openai-codex": true,
     "context7@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
     "slack@claude-plugins-official": true
   },
   "env": {
@@ -41,6 +42,10 @@
             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-no-verify.sh",
             "timeout": 10,
             "type": "command"
+          },
+          {
+            "command": "${CLAUDE_PROJECT_DIR}/.agents/hooks/enforce_cargo.py",
+            "type": "command"
           }
         ],
         "matcher": "Bash"
@@ -61,6 +66,14 @@
   },
   "permissions": {
     "allow": [
+      "Bash(cargo build:*)",
+      "Bash(cargo check:*)",
+      "Bash(cargo clippy:*)",
+      "Bash(cargo fmt:*)",
+      "Bash(cargo test:*)",
+      "Bash(cargo add:*)",
+      "Bash(cargo tree:*)",
+      "Bash(cargo run:*)",
       "Bash(find:*)",
       "Bash(git add:*)",
       "Bash(git bisect:*)",
@@ -75,6 +88,8 @@
       "Bash(touch:*)",
       "Bash(wc:*)",
       "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:crates.io)",
+      "WebFetch(domain:docs.rs)",
       "WebFetch(domain:www.anthropic.com)",
       "WebSearch",
       "mcp__plugin_chrome-devtools-mcp_chrome-devtools__click",
@@ -83,11 +98,11 @@
       "mcp__plugin_chrome-devtools-mcp_chrome-devtools__new_page",
       "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_screenshot",
       "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_snapshot",
-      "mcp__plugin_context7_context7__query-docs",
-      "mcp__plugin_context7_context7__resolve-library-id",
       "mcp__linear-server__get_issue",
       "mcp__linear-server__get_project",
       "mcp__linear-server__list_issues",
+      "mcp__plugin_context7_context7__query-docs",
+      "mcp__plugin_context7_context7__resolve-library-id",
       "mcp__plugin_slack_slack__slack_read_channel",
       "mcp__plugin_slack_slack__slack_search_channels",
       "mcp__plugin_slack_slack__slack_search_public",
