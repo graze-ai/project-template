@@ -208,14 +208,46 @@ when the original HEAD was detached (`1234567` vs the stored
 sentinel/guard dance by isolating the checkout in a throwaway directory —
 worth a follow-up refactor.)
 
-**Source config reminder.** `pytest-cov` with a bare `--cov` flag only
+**Source config preflight.** `pytest-cov` with a bare `--cov` flag only
 tracks files *imported* during the test run. If the project has source
 packages but `[tool.coverage.run].source` in `pyproject.toml` is empty
 or commented out, a brand-new module that no test imports will be
 *invisible* to coverage.xml — and this command will silently report it
-as "not in the diff's coverage data" rather than "0% covered". Before
-trusting the report, verify `[tool.coverage.run].source` lists the
-packages you expect to measure.
+as "not in the diff's coverage data" rather than "0% covered". Don't take
+the config on faith — read it and ground the run in what's actually set:
+
+```bash
+uv run python -c "
+import pathlib, tomllib
+p = pathlib.Path('pyproject.toml')
+src = (tomllib.loads(p.read_text()).get('tool', {}).get('coverage', {}).get('run', {}).get('source')
+       if p.is_file() else None)
+if src:
+    print(f'coverage source = {src} - unimported modules WILL be measured')
+else:
+    print('⚠️  [tool.coverage.run].source is unset - modules that no test '
+          'imports are INVISIBLE to coverage.xml; Phase 1b is the only signal.')
+"
+```
+
+If the ⚠️ fires, surface it up front in the Phase 3 report (before the
+coverage tables): brand-new modules that no test imports won't appear in
+coverage at all, and Phase 1b is the only check that catches them — the fix
+is to add the package to `[tool.coverage.run].source`. If a source list is
+printed, proceed normally.
+
+**Default-branch sanity (base mode).** The default base is `main`. Surface
+the repo's real default branch so comparing against the wrong one is visible
+before pytest runs:
+
+```bash
+DEFAULT_REF=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || true)
+DEFAULT_BRANCH=${DEFAULT_REF#origin/}
+echo "repo default branch: ${DEFAULT_BRANCH:-<no origin/HEAD detected>}"
+```
+
+In default (`--base`) mode, if this isn't `main`, re-run with
+`--base "$DEFAULT_BRANCH"`. Informational — it does not change the default.
 
 ## Phase 1: Coverage by ALL tests
 
@@ -282,7 +314,7 @@ The `violation_lines` array is the per-file list of uncovered changed lines.
 Phase 1 silently skips it — the file shows up nowhere in `src_stats`,
 `diff-cover-all.json` looks clean, and the "close the loop" workflow
 passes without flagging that the code was never exercised at all. This
-is the exact failure mode the **Source config reminder** in Phase 0 warns
+is the exact failure mode the **Source config preflight** in Phase 0 warns
 about, and the fix is to cross-check the diff's `.py` file list against
 `coverage.xml`'s tracked-file list and report the difference:
 
