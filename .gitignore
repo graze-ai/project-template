@@ -781,3 +781,6 @@ CLAUDE.local.md
 /*.mermaid
 .uv-cache
 
+
+# Vidi Vouch: signed vouches sync via `vidi push`/`pull` ↔ vici, not git
+.vidi/
